@@ -1,0 +1,310 @@
+import React from 'react';
+
+import { Box, Grid, TextField, Button, Card, CardContent, Typography } from '@mui/material';
+
+import { useState, useCallback } from 'react';
+
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
+import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
+import TextField from '@mui/material/TextField';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import InputAdornment from '@mui/material/InputAdornment';
+
+import { useRouter } from 'src/routes/hooks';
+
+import { Iconify } from 'src/components/iconify';
+
+interface Customer {
+  id: string;
+  name: string;
+}
+
+interface Driver {
+  id: string;
+  name: string;
+}
+
+interface TripFormData {
+  customerId?: string;
+  driverId?: string;
+  fromLocation?: string;
+  toLocation?: string;
+  consignorGST?: string;
+  consigneeGST?: string;
+  invoiceValue?: number | string;
+  createBilty?: string;
+  lorryNo?: string;
+}
+
+interface TripFormProps {
+  formData: TripFormData;
+  customers: Customer[];
+  drivers: Driver[];
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => void;
+  onCustomerChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  submitText?: string;
+}
+
+
+export default function TripForm({
+  formData,
+  customers,
+  drivers,
+  onChange,
+  onCustomerChange,
+  onSubmit,
+  submitText,
+}: TripFormProps) {
+
+    const router = useRouter();
+
+  const [showPassword, setShowPassword] = useState(false);
+
+    const renderForm = (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-end',
+        flexDirection: 'column',
+      }}
+    >
+      <TextField
+        fullWidth
+        name="email"
+        label="Email address"
+        defaultValue="hello@gmail.com"
+        sx={{ mb: 3 }}
+        slotProps={{
+          inputLabel: { shrink: true },
+        }}
+      />
+
+      <Link variant="body2" color="inherit" sx={{ mb: 1.5 }}>
+        Forgot password?
+      </Link>
+
+      <TextField
+        fullWidth
+        name="password"
+        label="Password"
+        defaultValue="@demo1234"
+        type={showPassword ? 'text' : 'password'}
+        slotProps={{
+          inputLabel: { shrink: true },
+          input: {
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                  <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                </IconButton>
+              </InputAdornment>
+            ),
+          },
+        }}
+        sx={{ mb: 3 }}
+      />
+
+      <Button
+        fullWidth
+        size="large"
+        type="submit"
+        color="inherit"
+        variant="contained"
+       
+      >
+        Sign in
+      </Button>
+    </Box>
+  );
+
+
+  return {
+    /* <Box sx={{ maxWidth: 900, mx: 'auto', p: 2 }}>
+      <Card sx={{ p: 1 }}>
+        <CardContent>
+          <Typography variant="h6" sx={{ mb: 2 }}>
+            Add Trip
+          </Typography>
+
+          <Box component="form" onSubmit={onSubmit}>
+            <Grid container spacing={2}>
+              <Grid xs={12} md={6} component={Box}>
+                <label className="label">Select Customer</label>
+                <select
+                  className="full-select"
+                  name="customerId"
+                  value={formData.customerId}
+                  onChange={onCustomerChange}
+                >
+                  <option value="">Select</option>
+                  {customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <label className="label">Select Driver</label>
+                <select
+                  className="full-select"
+                  name="driverId"
+                  value={formData.driverId}
+                  onChange={onChange}
+                >
+                  <option value="">Select</option>
+                  {drivers.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name}
+                    </option>
+                  ))}
+                </select>
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  label="From Location"
+                  name="fromLocation"
+                  fullWidth
+                  size="small"
+                  value={formData.fromLocation}
+                  onChange={onChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  label="To Location"
+                  name="toLocation"
+                  fullWidth
+                  size="small"
+                  value={formData.toLocation}
+                  onChange={onChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  label="Consignor GST No."
+                  name="consignorGST"
+                  fullWidth
+                  size="small"
+                  value={formData.consignorGST}
+                  onChange={onChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  label="Consignee GST No."
+                  name="consigneeGST"
+                  fullWidth
+                  size="small"
+                  value={formData.consigneeGST}
+                  onChange={onChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  label="Invoice Value Amount"
+                  type="number"
+                  name="invoiceValue"
+                  fullWidth
+                  size="small"
+                  value={formData.invoiceValue}
+                  onChange={onChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <label className="label">Create Bilty</label>
+                <select
+                  className="full-select"
+                  name="createBilty"
+                  value={formData.createBilty}
+                  onChange={onChange}
+                >
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </Grid>
+
+              <Grid item xs={12}>
+                <TextField
+                  label="Lorry No (Auto)"
+                  fullWidth
+                  size="small"
+                  value={formData.lorryNo}
+                  disabled
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <Button variant="contained" fullWidth type="submit">
+                  {submitText}
+                </Button>
+              </Grid>
+            </Grid>
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>*/}
+    <>
+      <Box
+        sx={{
+          gap: 1.5,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          mb: 5,
+        }}
+      >
+        <Typography variant="h5">Sign in</Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}
+        >
+          Don’t have an account?
+          <Link variant="subtitle2" sx={{ ml: 0.5 }}>
+            Get started
+          </Link>
+        </Typography>
+      </Box>
+      {renderForm}
+      <Divider sx={{ my: 3, '&::before, &::after': { borderTopStyle: 'dashed' } }}>
+        <Typography
+          variant="overline"
+          sx={{ color: 'text.secondary', fontWeight: 'fontWeightMedium' }}
+        >
+          OR
+        </Typography>
+      </Divider>
+      <Box
+        sx={{
+          gap: 1,
+          display: 'flex',
+          justifyContent: 'center',
+        }}
+      >
+        <IconButton color="inherit">
+          <Iconify width={22} icon="socials:google" />
+        </IconButton>
+        <IconButton color="inherit">
+          <Iconify width={22} icon="socials:github" />
+        </IconButton>
+        <IconButton color="inherit">
+          <Iconify width={22} icon="socials:twitter" />
+        </IconButton>
+      </Box>
+    </>
+  };
+}

@@ -1,0 +1,172 @@
+import React from 'react';
+import { useState, useCallback } from 'react';
+
+import Link from '@mui/material/Link';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
+import { Box, Grid, TextField, Button, Card, CardContent, Typography } from '@mui/material';
+
+import { useRouter } from 'src/routes/hooks';
+
+import { Iconify } from 'src/components/iconify';
+
+interface Customer {
+  id: string;
+  name: string;
+}
+
+interface Driver {
+  id: string;
+  name: string;
+}
+
+interface TripFormData {
+  customerId?: string;
+  driverId?: string;
+  fromLocation?: string;
+  toLocation?: string;
+  consignorGST?: string;
+  consigneeGST?: string;
+  invoiceValue?: number | string;
+  createBilty?: string;
+  lorryNo?: string;
+}
+
+interface TripFormProps {
+  formData: TripFormData;
+  customers: Customer[];
+  drivers: Driver[];
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => void;
+  onCustomerChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  submitText?: string;
+}
+
+export default function TripForm({
+  formData,
+  customers,
+  drivers,
+  onChange,
+  onCustomerChange,
+  onSubmit,
+  submitText,
+}: TripFormProps) {
+  const router = useRouter();
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const renderForms = (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-end',
+        flexDirection: 'column',
+      }}
+    >
+      <TextField
+        fullWidth
+        name="email"
+        label="Email address"
+        defaultValue="hello@gmail.com"
+        sx={{ mb: 3 }}
+        slotProps={{
+          inputLabel: { shrink: true },
+        }}
+      />
+
+      <TextField
+        fullWidth
+        name="password"
+        label="Password"
+        defaultValue="@demo1234"
+        type={showPassword ? 'text' : 'password'}
+        slotProps={{
+          inputLabel: { shrink: true },
+          input: {
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                  <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                </IconButton>
+              </InputAdornment>
+            ),
+          },
+        }}
+        sx={{ mb: 3 }}
+      />
+
+      <Button fullWidth size="large" type="submit" color="inherit" variant="contained">
+        Sign in
+      </Button>
+    </Box>
+  );
+
+  const renderForm = (
+    <Box sx={{ width: '80%' }}>
+      <Grid container spacing={2}>
+        {/* EMAIL COLUMN */}
+        <Grid item xs={12} md={6}>
+          <TextField
+            fullWidth
+            name="email"
+            label="Email address"
+            defaultValue="hello@gmail.com"
+            slotProps={{
+              inputLabel: { shrink: true },
+            }}
+          />
+        </Grid>
+
+        {/* PASSWORD COLUMN */}
+        <Grid item xs={12} md={6}>
+          <TextField
+            fullWidth
+            name="password"
+            label="Password"
+            defaultValue="@demo1234"
+            type={showPassword ? 'text' : 'password'}
+            slotProps={{
+              inputLabel: { shrink: true },
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                      <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
+            }}
+          />
+        </Grid>
+
+        {/* SIGN IN BUTTON (FULL ROW) */}
+        <Grid item xs={12}>
+          <Button fullWidth size="large" type="submit" color="inherit" variant="contained">
+            Sign in
+          </Button>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+
+  return (
+    <>
+      <Box
+        sx={{
+          gap: 1.5,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          mb: 5,
+        }}
+      >
+        <Typography variant="h5">Add Trip</Typography>
+      </Box>
+      {renderForm}
+    </>
+  );
+}
